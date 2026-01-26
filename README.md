@@ -86,7 +86,7 @@ To reduce stalls, operands are forwarded from later pipeline stages when require
 
 #### Forwarding Waveform
 
-![Forwarding Waveform](waveforms/forwarding_waveform.png)
+![Forwarding Waveform](waveforms/forwarding.png)
 
 Relevant debug signals:
 
@@ -110,7 +110,7 @@ If an instruction depends on the result of a preceding load instruction, the pip
 
 #### Load-Use Hazard Detection
 
-![Load Use Hazard](waveforms/load_use_waveform.png)
+![Load Use Hazard](waveforms/load_use_hazard.png)
 
 Debug signal:
 
