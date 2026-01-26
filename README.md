@@ -172,8 +172,11 @@ ALU=0000001e | WB=00000014 | ForwardA=00 | ForwardB=10
 ├── docs/
 │   ├── pipeline_diagram.png
 │   ├── rtl_netlist.png
-│   ├── forwarding_waveform.png
-│   └── load_use_waveform.png
+│
+├── waveforms/
+│   ├── forwarding.png
+│   └── load_use_hazard.png
+│   └── pipeline_overview.png
 │
 └── README.md
 ```
