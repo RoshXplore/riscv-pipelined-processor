@@ -1,18 +1,60 @@
-# RISC-V 5-Stage Pipelined Processor
+# Design notes
 
-## Pipeline Stages
-1. IF – Instruction Fetch
-2. ID – Instruction Decode & Register Fetch
-3. EX – Execute / Branch Decision
-4. MEM – Data Memory Access
-5. WB – Write Back
+## Pipeline
 
-## Implemented Features
-- Data forwarding (EX/MEM and MEM/WB)
-- Load-use hazard detection with stall
-- Branch and jump flushing
-- Supports: ADD, ADDI, LW, SW, BEQ, JAL, JALR, LUI, AUIPC
+Five stages, four pipeline register banks.
 
-## Hazard Handling
-- ForwardA / ForwardB signals select correct operands
-- Load-use hazard inserts bubble in ID/EX
+```
+IF ──IF/ID── ID ──ID/EX── EX ──EX/MEM── MEM ──MEM/WB── WB
+```
+
+The PC is incremented in IF. The EX stage contributes only a redirect
+target plus a taken flag, selected by a mux in IF. No pipeline register
+sits inside the PC feedback loop — one there divides the fetch rate by
+the number of registers in the loop.
+
+Every signal used in EX comes from `ID/EX`. Mixing a control bit read
+from ID with data read from EX makes the two belong to different
+instructions.
+
+## ALU and immediates
+
+The ALU takes `src1`, `src2` and an operation code, and nothing else.
+It has no immediate port and no knowledge of instruction types; the
+choice between a register value and an immediate is a mux in
+`data_path.v`.
+
+ID selects one immediate from the five formats and `ID/EX` carries that
+one. Carrying all five downstream is what allows the wrong one to be
+added.
+
+## Writeback value
+
+`ex_result` is the value that will reach the register file:
+
+```
+ex_result = (is_jal | is_jalr) ? pc_plus4 : alu_result
+```
+
+Both forwarding paths carry this, not `alu_result`. LUI and AUIPC need
+no special case because the ALU already produces their final value —
+LUI through `ALU_PASS2`, AUIPC by adding the PC to `imm_u`.
+
+Only loads still need a writeback mux, and the load-use interlock keeps
+a load from ever being forwarded from EX/MEM.
+
+## Memory
+
+The data memory interface carries a 4-bit write strobe. `data_path.v`
+shifts store data into the correct byte lane and generates the strobe;
+the MEM stage extracts and sign- or zero-extends on the way back.
+
+## Branch prediction
+
+Resolution is in EX, so a misprediction costs 2 cycles. The predictor
+is checked on both direction and target; the target comparison is what
+catches an indirect jump whose BTB entry is stale.
+
+Prediction state that must survive the trip from IF to EX: the
+predicted direction, the predicted target, and the gshare index. All
+three ride the pipeline registers.

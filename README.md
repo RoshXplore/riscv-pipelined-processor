@@ -1,206 +1,178 @@
-
 # 5-Stage Pipelined RISC-V Processor (RV32I)
 
-This repository contains the implementation of a **5-stage pipelined RISC-V processor (RV32I subset)** written in **Verilog**.
-The design follows the classic pipeline organization and includes **data forwarding**, **load-use hazard detection**, and **basic control hazard handling**.
-The processor has been verified using **cycle-accurate RTL simulation**.
+A 5-stage pipelined RV32I core in Verilog, with full data forwarding,
+load-use interlocking, and a **gshare branch predictor with a branch
+target buffer**.
 
----
+Verified by a self-checking testbench: 23 directed sub-tests plus a
+branch-prediction benchmark, all run from a single command.
 
-## Key Features
-
-* 5-stage pipeline: IF, ID, EX, MEM, WB
-* Data forwarding from EX/MEM and MEM/WB stages
-* Load-use hazard detection with pipeline stalling
-* Branch handling with pipeline flush
-* Modular and synthesizable Verilog RTL
-* Verified using waveform-based simulation
-
----
-
-## Instruction Set Support (RV32I Subset)
-
-* **Arithmetic**: `ADD`, `SUB`, `ADDI`
-* **Memory**: `LW`, `SW`
-* **Branch**: `BEQ`, `BNE`, `BLT`, `BGE`
-* **Immediate formats**: `I`, `S`, `B`, `U`, `J`
-
----
-
-## Architecture Overview
-
-The processor follows a standard RISC pipeline structure with separate datapath and control logic.
-Pipeline registers isolate each stage and allow multiple instructions to be executed concurrently.
-
-### Pipeline Diagram
-
-![Pipeline Overview](docs/pipeline_diagram.png)
-
-The diagram shows:
-
-* Stage boundaries (IF / ID / EX / MEM / WB)
-* Major datapath components
-* Forwarding paths
-* Control signal flow through pipeline registers
-
----
-
-## RTL Structure
-
-The design is composed of independent, reusable modules such as the datapath, control unit, ALU, and register file.
-
-### Synthesized RTL View
-
-![RTL Netlist](docs/rtl_netlist.png)
-
-This schematic is generated from Quartus and confirms that:
-
-* All logic is synthesizable
-* Hazard and forwarding units are implemented as hardware
-* No behavioral-only constructs are used
-
----
-
-## Pipeline Operation
-
-Each instruction progresses through the pipeline stages as shown below:
-
-| Stage | Function                             |
-| ----- | ------------------------------------ |
-| IF    | Instruction fetch and PC update      |
-| ID    | Instruction decode and register read |
-| EX    | ALU operation or address calculation |
-| MEM   | Data memory access                   |
-| WB    | Register write-back                  |
-
----
-
-## Hazard Handling
-
-### Data Hazards (Forwarding)
-
-To reduce stalls, operands are forwarded from later pipeline stages when required:
-
-* EX/MEM → EX
-* MEM/WB → EX
-
-#### Forwarding Waveform
-
-![Forwarding Waveform](waveforms/forwarding.png)
-
-Relevant debug signals:
-
-* `forwardA_debug`
-* `forwardB_debug`
-
-Encoding:
-
-* `00` – No forwarding
-* `01` – Forward from MEM/WB
-* `10` – Forward from EX/MEM
-
----
-
-### Load-Use Hazards (Stalling)
-
-If an instruction depends on the result of a preceding load instruction, the pipeline is stalled for one cycle:
-
-* IF and ID stages are stalled
-* A bubble is inserted into the EX stage
-
-#### Load-Use Hazard Detection
-
-![Load Use Hazard](waveforms/load_use_hazard.png)
-
-Debug signal:
-
-* `load_use_hazard_debug`
-
----
-
-## Branch Handling
-
-Branches are resolved in the EX stage.
-When a branch is taken:
-
-* The IF/ID pipeline register is flushed
-* The PC is updated with the branch target address
-
-#### Branch Simulation
-
-![Branch Waveform](waveforms/pipeline_overview.png)
-
----
-
-## Simulation and Verification
-
-### Tools
-
-* ModelSim (Intel FPGA Edition)
-* Quartus Prime
-
-### Verification Approach
-
-* Custom Verilog testbench
-* Cycle-by-cycle waveform analysis
-* Console-based execution traces
-
-Example trace:
-
-```text
-PC=00000008 | INST=002081b3 | rs1=1 rs2=2 rd=3
-ALU=0000001e | WB=00000014 | ForwardA=00 | ForwardB=10
+```bash
+./tools/run_tests.sh
 ```
 
 ---
 
-## Repository Structure
+## Status
+
+| | |
+|---|---|
+| ISA | RV32I base integer, less FENCE / ECALL / EBREAK / CSR |
+| Pipeline | IF, ID, EX, MEM, WB |
+| Forwarding | EX/MEM and MEM/WB to EX, plus a write-first register file |
+| Interlock | 1-cycle stall on load-use only |
+| Branch handling | gshare predictor, 256-entry BTB, 2-cycle misprediction penalty |
+| Verification | 23 self-checking sub-tests, mutation-tested |
+| CPI | 1.05 on the nested-loop benchmark |
+
+---
+
+## Repository layout
 
 ```
-.
-├── rtl/
-│   ├── top_riscv.v
-│   ├── data_path.v
-│   ├── control_unit.v
-│   ├── alu.v
-│   ├── register_file.v
-│   └── instruction_memory.v
-│
-├── tb/
-│   └── tb_top_riscv.v
-│
-├── docs/
-│   ├── pipeline_diagram.png
-│   ├── rtl_netlist.png
-│
-├── waveforms/
-│   ├── forwarding.png
-│   └── load_use_hazard.png
-│   └── pipeline_overview.png
-│
-└── README.md
+src/
+  riscv_defs.vh         shared ALU / immediate / opcode encodings
+  top_riscv.v           PC, pipeline registers, forwarding, hazard, WB
+  data_path.v           EX stage: forwarding muxes, ALU, branch compare
+  alu.v                 pure operation unit
+  control_unit.v        combinational instruction decoder
+  register_file.v       32 x 32, write-first internal bypass
+  instruction_memory.v  ROM loaded by $readmemh
+  branch_predictor.v    gshare direction predictor + BTB
+
+tb/
+  tb_top_riscv.v        self-checking testbench
+
+tests/
+  test_all.s            23 directed sub-tests
+  bench_loop.s          nested-loop branch-prediction benchmark
+
+tools/
+  asm.py                minimal RV32I assembler
+  run_tests.sh          build and run the regression
 ```
 
 ---
 
-## Purpose of the Project
+## Pipeline
 
-This project was developed to gain hands-on experience with:
+| Stage | Work |
+|-------|------|
+| IF | PC, instruction ROM read, predictor lookup, next-PC select |
+| ID | Field slicing, immediate generation, register read, decode |
+| EX | Forwarding, ALU, branch comparator, misprediction detection |
+| MEM | Data memory access, sub-word extraction |
+| WB | Register file write |
 
-* Pipelined processor design
-* Hazard detection and resolution
-* RTL-based hardware implementation
-* Verification using simulation tools
+Pipeline register counts: IF/ID 7, ID/EX 25, EX/MEM 11, MEM/WB 6.
 
-The design avoids using existing processor cores to focus on understanding internal microarchitecture.
+### Hazard handling
+
+**Data hazards.** Forwarding covers distance 1 from `EX/MEM` and
+distance 2 from `MEM/WB`. Distance 3 is covered inside the register
+file, which returns the value being written when a read and the write
+target the same register in one cycle.
+
+Both forwarding paths carry the *writeback* value, not the raw ALU
+output. For JAL and JALR those differ: the register file receives
+`pc+4` while the ALU produced something else entirely.
+
+**Load-use.** A load's data does not exist until the end of MEM, one
+cycle after a dependent instruction would need it in EX. The interlock
+freezes the PC and IF/ID and pushes a bubble into ID/EX, after which
+MEM/WB forwarding supplies the value. It only fires when the
+instruction in ID genuinely reads the register, which `uses_rs1` and
+`uses_rs2` from the decoder report — for LUI, AUIPC and JAL those
+instruction bits are immediate data, not register numbers.
+
+**Control.** See below.
 
 ---
 
-## Possible Extensions
+## Branch prediction
 
-* Branch prediction
+```
+         pc[9:2] ─────────────┬──────────────► BTB[256] ──► predicted target
+                              │                  │
+                              │                  └──► valid, unconditional
+         gbhr[7:0] ──► XOR ───┴──► PHT[256] ──► 2-bit counter ──► direction
+```
+
+* **Direction** — 256 two-bit saturating counters indexed by
+  `pc[9:2] ^ gbhr`, so one branch gets different counters under
+  different recent-history patterns.
+* **Target** — 256-entry BTB indexed by `pc[9:2]`. No tag is needed
+  while the instruction ROM is 256 words, because that index is then
+  unique. Grow the ROM past 1 KB and a tag becomes mandatory.
+* **Unconditional entries** — JAL and JALR are recorded in
+  `btb_uncond` and predicted taken on any hit, so they never train a
+  counter. That keeps the shared pattern history table free of entries
+  that are always taken.
+* **Index handoff** — the index used at predict time rides the pipeline
+  and returns on `update_branch_index`. Recomputing it at update time
+  would use a `gbhr` that has already moved on and train the wrong
+  counter.
+
+A misprediction is detected in EX and redirects the PC, flushing the two
+instructions fetched behind the branch. Both the direction *and* the
+target are compared, so a BTB entry holding a stale target for an
+indirect jump is caught.
+
+### Measured
+
+Nested loops, 632 control instructions, same program both ways:
+
+| | Cycles | CPI | Prediction accuracy |
+|---|---|---|---|
+| gshare + BTB | 2028 | 1.05 | 92.4 % |
+| Always not-taken | 3132 | 1.62 | 5.1 % |
+
+**1.54x faster** on identical work.
+
+---
+
+## Verification
+
+`tests/test_all.s` runs 23 directed sub-tests and reports through a
+magic memory word: `1` means everything passed, `2 + N` names the
+sub-test that failed. Coverage includes forwarding at distances 1, 2
+and 3, load-use interlocking, every branch condition signed and
+unsigned, sub-word loads and stores, shift semantics, LUI, AUIPC, JAL
+and JALR linking, and one JALR reached twice with different targets.
+
+The suite was **mutation tested**: each original defect was
+re-introduced one at a time, and all 8 were caught by a named
+sub-test.
+
+```bash
+./tools/run_tests.sh          # full regression
+./tools/run_tests.sh --vcd    # also dump riscv_pipeline.vcd
+```
+
+Writing a new test:
+
+```bash
+python3 tools/asm.py tests/my_test.s tests/program.hex --pad=256
+iverilog -g2005 -Isrc -o build/sim.vvp src/*.v tb/tb_top_riscv.v
+vvp build/sim.vvp
+```
+
+---
+
+## Known limitations
+
+* No FENCE, ECALL, EBREAK or CSR instructions.
+* No caches; instruction ROM and data memory are flat and single-cycle.
+* No misaligned-access support; a misaligned load or store accesses the
+  containing word rather than trapping.
+* The predictor has no return address stack, so `ret` is predicted from
+  the BTB and mispredicts when a function is called from more than one
+  site.
+* `illegal` is reported on the debug port but does not trap.
+
+## Possible extensions
+
+* Return address stack for `jalr ra`
 * Instruction and data caches
-* CSR support
-* Peripheral interfaces (UART, GPIO)
-* RV32IM extension
-
+* CSR support and a trap mechanism
+* RV32M multiply and divide

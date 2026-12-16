@@ -1,161 +1,170 @@
 `timescale 1ns / 1ps
+`include "riscv_defs.vh"
 
+// =====================================================================
+// Instruction decoder - pure combinational.
+//
+// Emits an operation for the ALU, where each operand comes from, which
+// immediate format to assemble, and the control bits that ride the
+// pipeline registers down to MEM and WB.
+//
+// uses_rs1 / uses_rs2 say whether the instruction really reads those
+// register fields. LUI, AUIPC and JAL carry immediate bits in the same
+// positions, so a hazard unit that compares them blindly invents
+// dependencies that do not exist.
+// =====================================================================
 module control_unit(
-    input         reset,
-    input  [6:0]  funct7,
-    input  [2:0]  funct3,
-    input  [6:0]  opcode,
-    output reg [5:0] alu_control,
-    output reg    lb,
-    output reg    mem_to_reg,
-    output reg    bneq_control,
-    output reg    beq_control,
-    output reg    bgeq_control,
-    output reg    blt_control,
-    output reg    sw,
-    output reg    lui_control,
-    output reg    reg_write,
-    output reg    auipc_control,
-    output reg    jalr_control,
-    output reg    jal_control
+    input  [6:0]     opcode,
+    input  [2:0]     funct3,
+    input  [6:0]     funct7,
+
+    output reg [3:0] alu_op,
+    output reg       alu_src_a,     // 0 = rs1, 1 = pc
+    output reg       alu_src_b,     // 0 = rs2, 1 = immediate
+    output reg [2:0] imm_sel,
+
+    output reg       reg_write,
+    output reg       mem_read,
+    output reg       mem_write,
+    output reg       mem_to_reg,
+
+    output reg       is_branch,
+    output reg       is_jal,
+    output reg       is_jalr,
+
+    output reg       uses_rs1,
+    output reg       uses_rs2,
+
+    output reg       illegal
 );
 
 always @(*) begin
-    // Default all controls to inactive
-    {lb, mem_to_reg, bneq_control, beq_control, bgeq_control,
-     blt_control, sw, lui_control, reg_write, auipc_control, jal_control, jalr_control} = 12'd0;
-    alu_control = 6'd0;
+    // Safe defaults: an unrecognised instruction becomes a NOP that
+    // writes nothing and touches no memory.
+    alu_op     = `ALU_ADD;
+    alu_src_a  = 1'b0;
+    alu_src_b  = 1'b0;
+    imm_sel    = `IMM_I;
+    reg_write  = 1'b0;
+    mem_read   = 1'b0;
+    mem_write  = 1'b0;
+    mem_to_reg = 1'b0;
+    is_branch  = 1'b0;
+    is_jal     = 1'b0;
+    is_jalr    = 1'b0;
+    uses_rs1   = 1'b0;
+    uses_rs2   = 1'b0;
+    illegal    = 1'b0;
 
-    if (reset) begin
-        // All outputs already defaulted to 0
-    end 
-    else begin
-        case (opcode)
-            7'b0110011: begin // R-type instructions
-                reg_write = 1;
-                case ({funct7, funct3})
-                    {7'b0000000, 3'b000}: alu_control = 6'b000001; // ADD
-                    {7'b0100000, 3'b000}: alu_control = 6'b000010; // SUB
-                    {7'b0000000, 3'b001}: alu_control = 6'b000011; // SLL
-                    {7'b0000000, 3'b010}: alu_control = 6'b000100; // SLT
-                    {7'b0000000, 3'b011}: alu_control = 6'b000101; // SLTU
-                    {7'b0000000, 3'b100}: alu_control = 6'b000110; // XOR
-                    {7'b0000000, 3'b101}: alu_control = 6'b000111; // SRL
-                    {7'b0100000, 3'b101}: alu_control = 6'b001000; // SRA
-                    {7'b0000000, 3'b110}: alu_control = 6'b001001; // OR
-                    {7'b0000000, 3'b111}: alu_control = 6'b001010; // AND
-                    default: alu_control = 6'b000001; // Default to ADD
-                endcase
-            end
+    case (opcode)
 
-            7'b0010011: begin // I-type ALU instructions
-                reg_write = 1;
-                case (funct3)
-                    3'b000: alu_control = 6'b001011; // ADDI
-                    3'b001: alu_control = 6'b001100; // SLLI
-                    3'b010: alu_control = 6'b001101; // SLTI
-                    3'b011: alu_control = 6'b001110; // SLTIU
-                    3'b100: alu_control = 6'b001111; // XORI
-                    3'b101: begin
-                        if (funct7[5] == 0)
-                            alu_control = 6'b010000; // SRLI
-                        else
-                            alu_control = 6'b010000; // SRAI (same for now)
-                    end
-                    3'b110: alu_control = 6'b010001; // ORI
-                    3'b111: alu_control = 6'b010010; // ANDI
-                    default: alu_control = 6'b001011; // Default to ADDI
-                endcase
-            end
-
-            7'b0000011: begin // Load instructions
-                mem_to_reg = 1;
-                lb = 1;
-                reg_write = 1;
-                case (funct3)
-                    3'b000: alu_control = 6'b010011; // LB - Fixed: was 6'b010013
-        			3'b001: alu_control = 6'b010100; // LH - Fixed: was 6'b010013  
-					3'b010: alu_control = 6'b010101; // LW
-					3'b100: alu_control = 6'b010110; // LBU - Fixed: was 6'b010013
-					3'b101: alu_control = 6'b010111; // LHU - Fixed: was 6'b010013
-					default: alu_control = 6'b010101; // Default to LW
-                endcase
-            end
-
-            7'b0100011: begin // Store instructions (CORRECTED OPCODE)
-                sw = 1;
-                case (funct3)
-                    3'b000: alu_control = 6'b011000; // SB
-                    3'b001: alu_control = 6'b011000; // SH (use same as SB for now)
-                    3'b010: alu_control = 6'b011010; // SW
-                    default: alu_control = 6'b011010; // Default to SW
-                endcase
-            end
-
-            7'b1100011: begin // Branch instructions
-                case (funct3)
-                    3'b000: begin
-                        alu_control = 6'b011011;
-                        beq_control = 1;
-                    end // BEQ
-                    3'b001: begin
-                        alu_control = 6'b011100;
-                        bneq_control = 1;
-                    end // BNE
-                    3'b100: begin
-                        alu_control = 6'b100000;
-                        blt_control = 1;
-                    end // BLT
-                    3'b101: begin
-                        alu_control = 6'b011111;
-                        bgeq_control = 1;
-                    end // BGE
-                    3'b110: begin
-                        alu_control = 6'b100000;
-                        blt_control = 1;
-                    end // BLTU (use same logic)
-                    3'b111: begin
-                        alu_control = 6'b011111;
-                        bgeq_control = 1;
-                    end // BGEU (use same logic)
-                    default: begin
-                        alu_control = 6'b011011;
-                        beq_control = 1;
-                    end
-                endcase
-            end
-
-            7'b0110111: begin // LUI
-                lui_control = 1;
-                reg_write = 1;
-                alu_control = 6'b100001;
-            end
-
-            7'b0010111: begin // AUIPC
-                reg_write = 1;
-                alu_control = 6'b001011; // Use ADDI logic (PC + immediate)
-                auipc_control = 1;
-
-            end
-
-            7'b1101111: begin // JAL
-                jal_control = 1;
-                reg_write = 1;
-                alu_control = 6'b100010;
-            end
-
-            7'b1100111: begin // JALR
-                jalr_control = 1;
-                reg_write = 1;
-                alu_control = 6'b100010;
-            end
-
-            default: begin
-                // NOP or unsupported instruction
-                alu_control = 6'b000001; // Default to ADD
-            end
+    // ---------------- register-register ----------------
+    `OP_RTYPE: begin
+        reg_write = 1'b1;
+        uses_rs1  = 1'b1;
+        uses_rs2  = 1'b1;
+        alu_src_b = 1'b0;
+        case (funct3)
+            3'b000: alu_op = funct7[5] ? `ALU_SUB : `ALU_ADD;
+            3'b001: alu_op = `ALU_SLL;
+            3'b010: alu_op = `ALU_SLT;
+            3'b011: alu_op = `ALU_SLTU;
+            3'b100: alu_op = `ALU_XOR;
+            3'b101: alu_op = funct7[5] ? `ALU_SRA : `ALU_SRL;
+            3'b110: alu_op = `ALU_OR;
+            3'b111: alu_op = `ALU_AND;
         endcase
     end
+
+    // ---------------- register-immediate ----------------
+    `OP_ITYPE: begin
+        reg_write = 1'b1;
+        uses_rs1  = 1'b1;
+        alu_src_b = 1'b1;
+        imm_sel   = `IMM_I;
+        case (funct3)
+            3'b000: alu_op = `ALU_ADD;                            // ADDI
+            3'b001: alu_op = `ALU_SLL;                            // SLLI
+            3'b010: alu_op = `ALU_SLT;                            // SLTI
+            3'b011: alu_op = `ALU_SLTU;                           // SLTIU
+            3'b100: alu_op = `ALU_XOR;                            // XORI
+            3'b101: alu_op = funct7[5] ? `ALU_SRA : `ALU_SRL;     // SRAI / SRLI
+            3'b110: alu_op = `ALU_OR;                             // ORI
+            3'b111: alu_op = `ALU_AND;                            // ANDI
+        endcase
+    end
+
+    // ---------------- loads ----------------
+    `OP_LOAD: begin
+        reg_write  = 1'b1;
+        mem_read   = 1'b1;
+        mem_to_reg = 1'b1;
+        uses_rs1   = 1'b1;
+        alu_src_b  = 1'b1;
+        imm_sel    = `IMM_I;
+        alu_op     = `ALU_ADD;
+        // funct3 110 and 111 are not loads
+        illegal    = (funct3 == 3'b011) || (funct3 == 3'b110) || (funct3 == 3'b111);
+    end
+
+    // ---------------- stores ----------------
+    `OP_STORE: begin
+        mem_write = 1'b1;
+        uses_rs1  = 1'b1;
+        uses_rs2  = 1'b1;
+        alu_src_b = 1'b1;
+        imm_sel   = `IMM_S;          // S-type, NOT I-type
+        alu_op    = `ALU_ADD;
+        illegal   = (funct3 > 3'b010);
+    end
+
+    // ---------------- conditional branches ----------------
+    `OP_BRANCH: begin
+        is_branch = 1'b1;
+        uses_rs1  = 1'b1;
+        uses_rs2  = 1'b1;
+        imm_sel   = `IMM_B;
+        illegal   = (funct3 == 3'b010) || (funct3 == 3'b011);
+    end
+
+    // ---------------- LUI ----------------
+    `OP_LUI: begin
+        reg_write = 1'b1;
+        alu_src_b = 1'b1;
+        imm_sel   = `IMM_U;
+        alu_op    = `ALU_PASS2;      // result = imm_u, straight through
+    end
+
+    // ---------------- AUIPC ----------------
+    `OP_AUIPC: begin
+        reg_write = 1'b1;
+        alu_src_a = 1'b1;            // pc
+        alu_src_b = 1'b1;            // imm_u
+        imm_sel   = `IMM_U;
+        alu_op    = `ALU_ADD;
+    end
+
+    // ---------------- JAL ----------------
+    `OP_JAL: begin
+        reg_write = 1'b1;
+        is_jal    = 1'b1;
+        imm_sel   = `IMM_J;
+    end
+
+    // ---------------- JALR ----------------
+    `OP_JALR: begin
+        reg_write = 1'b1;
+        is_jalr   = 1'b1;
+        uses_rs1  = 1'b1;
+        imm_sel   = `IMM_I;
+        illegal   = (funct3 != 3'b000);
+    end
+
+    default: begin
+        illegal = 1'b1;
+    end
+
+    endcase
 end
 
 endmodule
