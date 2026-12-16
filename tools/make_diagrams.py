@@ -85,70 +85,12 @@ def pipeline_stages():
     s += K.tag(cx('EX') + 150, f2 + 15, "forward MEM/WB -> EX", K.FWD)
 
     s += K.text(60, H - 26,
-                "A fifth path is invisible here: the register file returns the value being written when a read "
+                "One path is not drawn here: the register file returns the value being written when a read "
                 "and a write hit the same register in one cycle,",
                 11.5, K.MUTED)
     s += K.text(60, H - 10,
                 "which is what covers a dependency three instructions apart.", 11.5, K.MUTED)
     return K.save(s, os.path.join(FIG, "pipeline_stages.svg"))
-
-
-# =====================================================================
-# 2. Cycle grid: why a pipeline is faster
-# =====================================================================
-def pipeline_grid():
-    W, H = 900, 476
-    s = K.head(W, H, "Why five stages beat one",
-               "The same five instructions, drawn against time")
-
-    STAGES = ["IF", "ID", "EX", "MEM", "WB"]
-    COL = {"IF": "#dbe4ff", "ID": "#d7f0e4", "EX": "#ffe8c7",
-           "MEM": "#fbdcdc", "WB": "#ece0fb"}
-    CW, RH = 48, 30
-    x0, y0 = 150, 104
-
-    s += K.text(22, 88, "Pipelined - one instruction finishes every cycle", 13,
-                K.INK, weight="700")
-    for i in range(5):
-        y = y0 + i * (RH + 6)
-        s += K.text(x0 - 12, y + RH / 2 + 4, f"instr {i + 1}", 11.5, K.MUTED,
-                    anchor="end", mono=True)
-        for j, st in enumerate(STAGES):
-            x = x0 + (i + j) * CW
-            s += [f'<rect x="{x}" y="{y}" width="{CW - 3}" height="{RH}" rx="4" '
-                  f'fill="{COL[st]}" stroke="#aab2c6" stroke-width="1"/>']
-            s += K.text(x + (CW - 3) / 2, y + RH / 2 + 4, st, 11, K.INK,
-                        anchor="middle", mono=True, weight="600")
-    gy = y0 + 5 * (RH + 6) + 4
-    for c in range(10):
-        s += K.text(x0 + c * CW + (CW - 3) / 2, gy + 13, str(c + 1), 10.5,
-                    K.MUTED, anchor="middle", mono=True)
-    s += K.text(x0 - 12, gy + 13, "cycle", 10.5, K.MUTED, anchor="end")
-
-    s += K.path(f"M {x0},{gy + 26} L {x0 + 9 * CW + CW - 3},{gy + 26}",
-                K.MUTED, None, 1.2)
-    s += K.tag(x0 + (9 * CW) / 2, gy + 44, "9 cycles for 5 instructions", K.INK)
-
-    # single-cycle comparison
-    yb = gy + 78
-    s += K.text(22, yb, "Not pipelined - each instruction waits for the last to finish",
-                13, K.INK, weight="700")
-    yb += 16
-    s += K.text(x0 - 12, yb + RH / 2 + 4, "instr 1", 11.5, K.MUTED, anchor="end", mono=True)
-    for j, st in enumerate(STAGES):
-        x = x0 + j * CW
-        s += [f'<rect x="{x}" y="{yb}" width="{CW - 3}" height="{RH}" rx="4" '
-              f'fill="{COL[st]}" stroke="#aab2c6" stroke-width="1"/>']
-        s += K.text(x + (CW - 3) / 2, yb + RH / 2 + 4, st, 11, K.INK,
-                    anchor="middle", mono=True, weight="600")
-    s += K.text(x0 + 5 * CW + 14, yb + RH / 2 + 4,
-                "instr 2 cannot start until cycle 6  ->  25 cycles for the same 5 instructions",
-                11.5, K.MUTED)
-
-    s += K.text(22, H - 20,
-                "Latency per instruction is unchanged - still five stages deep. What changes is throughput, "
-                "and that is the whole point.", 11.5, K.MUTED)
-    return K.save(s, os.path.join(FIG, "pipeline_grid.svg"))
 
 
 def datapath():
@@ -274,7 +216,7 @@ def datapath():
 
 
 # =====================================================================
-# 4. The predictor: gshare direction + BTB target, and the counter FSM
+# 2. The predictor: gshare direction + BTB target, and the counter FSM
 # =====================================================================
 def predictor():
     W, H = 1180, 720
@@ -379,7 +321,7 @@ def predictor():
 
 
 # =====================================================================
-# 5. Measured effect of the predictor - two scales, so two charts
+# 3. Measured effect of the predictor - two scales, so two charts
 # =====================================================================
 def perf():
     S1, S2 = "#257de0", "#f47230"          # validated categorical slots 1 and 2
@@ -425,5 +367,5 @@ def perf():
 
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
-    for fn in (pipeline_stages, pipeline_grid, datapath, predictor, perf):
+    for fn in (pipeline_stages, datapath, predictor, perf):
         print(" ", os.path.relpath(fn(), ROOT))
