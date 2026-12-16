@@ -1,0 +1,267 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="614" viewBox="0 0 1050 614" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1050" height="614" fill="#ffffff"/>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+<marker id="mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker>
+</defs>
+<text x="22" y="34" font-size="19" font-weight="700" fill="#20264a">What the BTB learns, and how fast</text>
+<text x="22" y="56" font-size="13" fill="#79819a">Every resolved branch in tests/demo/branch.s, with the predictor state that was used to predict it. Measured, not drawn.</text>
+<rect x="40" y="110" width="38" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="59.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">#</text>
+<rect x="78" y="110" width="54" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="105.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">cycle</text>
+<rect x="132" y="110" width="64" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="164.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">BTB hit</text>
+<rect x="196" y="110" width="96" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="244.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">btb[2]</text>
+<rect x="292" y="110" width="66" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="325.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">PHT idx</text>
+<rect x="358" y="110" width="66" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="391.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">counter</text>
+<rect x="424" y="110" width="86" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="467.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">predicted</text>
+<rect x="510" y="110" width="84" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="552.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">actual</text>
+<rect x="594" y="110" width="72" height="26" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="630.0" y="127" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#20264a">verdict</text>
+<rect x="40" y="136" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">1</text>
+<rect x="78" y="136" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">3</text>
+<rect x="132" y="136" width="64" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">no</text>
+<rect x="196" y="136" width="96" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">--</text>
+<rect x="292" y="136" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">2</text>
+<rect x="358" y="136" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="136" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="136" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="136" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="162" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">2</text>
+<rect x="78" y="162" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">7</text>
+<rect x="132" y="162" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="162" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="162" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">3</text>
+<rect x="358" y="162" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="162" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="162" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="162" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="179" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="188" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">3</text>
+<rect x="78" y="188" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">11</text>
+<rect x="132" y="188" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="188" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="188" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">1</text>
+<rect x="358" y="188" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="188" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="188" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="188" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="205" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="214" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">4</text>
+<rect x="78" y="214" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">15</text>
+<rect x="132" y="214" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="214" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="214" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">5</text>
+<rect x="358" y="214" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="214" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="214" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="214" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="231" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="240" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">5</text>
+<rect x="78" y="240" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">19</text>
+<rect x="132" y="240" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="240" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="240" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">13</text>
+<rect x="358" y="240" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="240" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="240" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="240" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="257" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="266" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">6</text>
+<rect x="78" y="266" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">23</text>
+<rect x="132" y="266" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="266" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="266" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">29</text>
+<rect x="358" y="266" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="266" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="266" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="266" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="283" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="292" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">7</text>
+<rect x="78" y="292" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">27</text>
+<rect x="132" y="292" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="292" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="292" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">61</text>
+<rect x="358" y="292" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="292" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="292" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="292" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="309" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="318" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">8</text>
+<rect x="78" y="318" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">31</text>
+<rect x="132" y="318" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="318" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="318" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">125</text>
+<rect x="358" y="318" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="318" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="318" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="318" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="335" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="344" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">9</text>
+<rect x="78" y="344" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">35</text>
+<rect x="132" y="344" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="344" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="344" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">253</text>
+<rect x="358" y="344" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">01</text>
+<rect x="424" y="344" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">not taken</text>
+<rect x="510" y="344" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="344" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="361" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<rect x="40" y="370" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">10</text>
+<rect x="78" y="370" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">39</text>
+<rect x="132" y="370" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="370" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="370" width="66" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">253</text>
+<rect x="358" y="370" width="66" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">10</text>
+<rect x="424" y="370" width="86" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">taken</text>
+<rect x="510" y="370" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="370" width="72" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="387" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#12603a">correct</text>
+<rect x="40" y="396" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">11</text>
+<rect x="78" y="396" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">41</text>
+<rect x="132" y="396" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="396" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="396" width="66" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">253</text>
+<rect x="358" y="396" width="66" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">11</text>
+<rect x="424" y="396" width="86" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">taken</text>
+<rect x="510" y="396" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">taken</text>
+<rect x="594" y="396" width="72" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="413" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#12603a">correct</text>
+<rect x="40" y="422" width="38" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="59.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">12</text>
+<rect x="78" y="422" width="54" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="105.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">43</text>
+<rect x="132" y="422" width="64" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="164.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">yes</text>
+<rect x="196" y="422" width="96" height="26" fill="#e3f3ea" stroke="#dfe3ee" stroke-width="1"/>
+<text x="244.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#12603a">00000004</text>
+<rect x="292" y="422" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="325.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">253</text>
+<rect x="358" y="422" width="66" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="391.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">11</text>
+<rect x="424" y="422" width="86" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="467.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9e2f33">taken</text>
+<rect x="510" y="422" width="84" height="26" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="552.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#20264a">not taken</text>
+<rect x="594" y="422" width="72" height="26" fill="#fdeeee" stroke="#dfe3ee" stroke-width="1"/>
+<text x="630.0" y="439" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#9e2f33">MISS</text>
+<path d="M 680,162 L 689,162 L 689,370 L 680,370" fill="none" stroke="#c4454a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="698" y="260.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#c4454a">BTB already correct, direction still cold</text>
+<text x="698" y="275.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#79819a">The target has been right since branch 2.</text>
+<text x="698" y="290.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#79819a">Every miss here is the gshare index moving</text>
+<text x="698" y="305.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#79819a">onto a counter that has never been trained.</text>
+<path d="M 680,370 L 689,370 L 689,422 L 680,422" fill="none" stroke="#1a7f4b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="698" y="390.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1a7f4b">both right</text>
+<text x="698" y="405.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#79819a">gbhr saturated, index frozen at 253</text>
+<path d="M 680,422 L 689,422 L 689,448 L 680,448" fill="none" stroke="#79819a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="698" y="429.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#79819a">loop exit</text>
+<text x="698" y="444.0" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#79819a">unavoidable</text>
+<text x="40" y="492" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#20264a">Over the whole loop</text>
+<text x="272" y="518" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#20264a">BTB held the right target</text>
+<rect x="284" y="506" width="300" height="17" rx="3" fill="#f0f2f6"/>
+<rect x="284" y="506" width="275.0" height="17" rx="3" fill="#1a7f4b"/>
+<text x="596" y="519" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#20264a">11 of 12</text>
+<text x="272" y="548" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#20264a">direction predicted correctly</text>
+<rect x="284" y="536" width="300" height="17" rx="3" fill="#f0f2f6"/>
+<rect x="284" y="536" width="50.0" height="17" rx="3" fill="#c4454a"/>
+<text x="596" y="549" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#20264a">2 of 12</text>
+<text x="40" y="584" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">The buffer needs one execution to learn where a branch goes. Deciding whether to go there is a different problem, and a slower one.</text>
+</svg>

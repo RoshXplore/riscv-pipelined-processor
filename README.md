@@ -138,7 +138,10 @@ entry per pattern.
 
 **Where does it go?** A 256-entry BTB holding the address it jumped to last
 time. No tag is needed while the instruction ROM is 256 words, since `pc[9:2]`
-is unique across the whole program. Past 1 KB a tag becomes mandatory.
+is unique across the whole program. Past 1 KB a tag becomes mandatory. There
+are notes on the buffer in [docs/branch-target-buffer.md](docs/branch-target-buffer.md):
+indexing, the read and write paths, why the two write indices differ, and the
+failure modes.
 
 `JAL` and `JALR` are flagged in `btb_uncond` and predicted taken on any BTB hit.
 They never train a counter, which keeps entries that are always taken out of the
@@ -166,6 +169,15 @@ Then `gbhr` saturates at `0xFF`, the index stops moving, and the same trained
 counter is consulted from cycle 39 onwards. The PC settles into a clean
 `0x0004`/`0x0008` alternation at 2 cycles per iteration. The final miss at cycle
 44 is the loop exit, which a predictor of this kind cannot avoid.
+
+Splitting that run by structure shows where the time actually goes:
+
+![What the BTB learns](docs/fig/btb_learning.svg)
+
+The BTB is cold exactly once. It records the target on the first resolution and
+is right for every execution afterwards. The nine misses that follow all have a
+valid entry pointing at the correct address; they are the direction predictor
+alone. Answering *where* takes one execution, answering *whether* takes nine.
 
 A short loop therefore scores badly, 16.7 % here. Repeating patterns are where
 it pays:
@@ -225,7 +237,9 @@ src/
   instruction_memory.v  ROM loaded by $readmemh
   branch_predictor.v    gshare direction predictor + BTB
 
-tb/tb_top_riscv.v       self-checking testbench with a per-cycle trace mode
+tb/
+  tb_top_riscv.v        self-checking testbench with a per-cycle trace mode
+  tb_btb_probe.v        reports predictor state per resolved branch
 
 tests/
   test_all.s            23 directed sub-tests
@@ -240,6 +254,7 @@ tools/
 
 docs/
   design.md             design notes
+  branch-target-buffer.md   the BTB in detail
   fig/                  every figure on this page
 ```
 

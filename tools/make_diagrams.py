@@ -365,7 +365,191 @@ def perf():
     return K.save(s, os.path.join(FIG, "perf.svg"))
 
 
+
+# =====================================================================
+# 4. Branch target buffer, in detail
+# =====================================================================
+HI_F, HI_S = "#fff3cd", "#d99a00"
+UPD = "#9a6b00"
+
+def btb_anatomy():
+    W, H = 1180, 752
+    s = K.head(W, H, "Branch target buffer: structure and lookup",
+               "Three arrays indexed in lockstep by the same eight bits of the program counter")
+
+    # ---------- the index ----------
+    s += K.text(28, 100, "1.  Where the index comes from", 13.5, K.INK, weight="700")
+    x0, cw, cy = 80, 28, 118
+    PCV = 0x00000008
+    for i in range(32):
+        b = 31 - i
+        x = x0 + i * cw
+        bit = str((PCV >> b) & 1)
+        if b >= 10:   f, st, t = "#f2f4f8", "#c9cfdb", bit
+        elif b >= 2:  f, st, t = HI_F, HI_S, bit
+        else:         f, st, t = "#e4e8f4", "#79819a", bit
+        s += [f'<rect x="{x}" y="{cy}" width="{cw - 2}" height="30" rx="2.5" '
+              f'fill="{f}" stroke="{st}" stroke-width="1.1"/>']
+        s += K.text(x + (cw - 2) / 2, cy + 20, t, 12, K.INK, anchor="middle", mono=True)
+        if b in (31, 10, 9, 2, 1, 0):
+            s += K.text(x + (cw - 2) / 2, cy - 7, str(b), 9, K.MUTED, anchor="middle", mono=True)
+
+    def brace(a, b, y, label, col, sub):
+        mid = (a + b) / 2
+        s.extend(K.path(f"M {a},{y} L {a},{y + 7} L {mid - 6},{y + 7} L {mid},{y + 14} "
+                        f"L {mid + 6},{y + 7} L {b},{y + 7} L {b},{y}", col, None, 1.4))
+        s.extend(K.text(mid, y + 30, label, 11.5, col, anchor="middle", weight="700"))
+        s.extend(K.text(mid, y + 45, sub, 10.5, K.MUTED, anchor="middle"))
+
+    brace(x0, x0 + 22 * cw - 2, cy + 32, "bits 31:10  never looked at",
+          "#8b93a3", "a 256-word ROM never sets them")
+    brace(x0 + 22 * cw, x0 + 30 * cw - 2, cy + 32, "bits 9:2  the index",
+          HI_S, "256 entries, one per ROM word")
+    brace(x0 + 30 * cw, x0 + 32 * cw - 2, cy + 32, "1:0", "#79819a", "always 00")
+
+    s += K.text(80, 232, "pc = 0x00000008   ->   index = 8 >> 2 = 2", 12.5, K.INK, mono=True,
+                weight="700")
+
+    # ---------- the arrays ----------
+    s += K.text(28, 280, "2.  What is stored", 13.5, K.INK, weight="700")
+    cols = [("index", 72), ("btb[i]   target", 176), ("btb_valid[i]", 112), ("btb_uncond[i]", 124)]
+    tx, ty, rh = 80, 298, 27
+    rows = [("0", "--", "0", "0"), ("1", "--", "0", "0"),
+            ("2", "0x00000004", "1", "0"), ("3", "--", "0", "0"),
+            ("...", "", "", ""), ("37", "0x00000090", "1", "1"),
+            ("...", "", "", ""), ("255", "--", "0", "0")]
+    cx = tx
+    for name, w in cols:
+        s += [f'<rect x="{cx}" y="{ty}" width="{w}" height="{rh}" fill="#eef1f6" '
+              f'stroke="#c9cfdb" stroke-width="1"/>']
+        s += K.text(cx + w / 2, ty + 18, name, 10.5, K.INK, anchor="middle", weight="700", mono=True)
+        cx += w
+    for r, vals in enumerate(rows):
+        y = ty + rh * (r + 1)
+        hl = vals[0] == "2"
+        unc = vals[0] == "37"
+        cx = tx
+        for (name, w), v in zip(cols, vals):
+            f = HI_F if hl else ("#fdf7e8" if unc else "#ffffff")
+            s += [f'<rect x="{cx}" y="{y}" width="{w}" height="{rh}" fill="{f}" '
+                  f'stroke="#dfe3ee" stroke-width="1"/>']
+            s += K.text(cx + w / 2, y + 18, v, 11, K.INK if v not in ("--", "") else K.MUTED,
+                        anchor="middle", mono=True)
+            cx += w
+    s += K.text(tx, ty + rh * (len(rows) + 1) + 20,
+                "index 2 is the bnez at 0x0008.  index 37 is a jal: same arrays, uncond set.",
+                11, K.MUTED)
+    s += K.path(f"M {x0 + 26 * cw},205 L {x0 + 26 * cw},258 L 330,258 L 330,{ty - 6}",
+                HI_S, "c", 1.8)
+
+    # ---------- the read ----------
+    s += K.text(600, 280, "3.  The read, combinational, in IF", 13.5, K.INK, weight="700")
+    bx = 612
+    s += K.box(bx, 300, 196, 42, "hit = btb_valid[2]", "#e8f0ff", K.BOX_S, mono=True, size=11.5)
+    s += K.box(bx, 356, 196, 42, "uncond = btb_uncond[2]", "#e8f0ff", K.BOX_S, mono=True, size=11)
+    s += K.box(bx, 412, 196, 42, "dir = PHT[pc^gbhr][1]", K.ACC_F, K.ACC_S, mono=True, size=11)
+    s += K.box(bx, 468, 196, 42, "target = btb[2]", "#e8f0ff", K.BOX_S, mono=True, size=11.5)
+    s += K.path(f"M 560,{ty + rh * 3 + 13} L 586,{ty + rh * 3 + 13} L 586,321 L {bx},321",
+                HI_S, "c", 1.6)
+    s += K.path(f"M 586,321 L 586,377 L {bx},377", HI_S, "c", 1.6)
+    s += K.path(f"M 586,377 L 586,489 L {bx},489", HI_S, "c", 1.6)
+
+    s += K.box(858, 326, 268, 86,
+               ["prediction_taken", "hit AND (uncond OR dir)"], size=13, sub_size=11.5)
+    s += K.arrow(808, 321, 858, 352)
+    s += K.arrow(808, 377, 858, 369)
+    s += K.arrow(808, 433, 858, 390)
+    s += K.box(858, 452, 268, 70,
+               ["predicted_pc", "taken ? target : (unused)"], size=13, sub_size=11.5)
+    s += K.arrow(808, 489, 858, 489)
+    s += K.path("M 992,412 L 992,452", K.WIRE, "a")
+
+    # ---------- no tag ----------
+    s += K.text(28, 586, "4.  Two assumptions this buffer makes", 13.5, K.INK, weight="700")
+    s += K.box(80, 602, 500, 116,
+               ["No tag, and that is safe here",
+                "A real BTB stores the high pc bits and compares them.",
+                "This one does not. The ROM is 256 words and pc[9:2]",
+                "covers exactly 256 words, so the index is unique across",
+                "the program and a hit can only mean this pc. Past 1 KB",
+                "two addresses collide and a tag becomes mandatory."],
+               "#f2f4f8", "#8b93a3", size=12.5, sub_size=11, sub_fill=K.INK)
+    s += K.box(612, 602, 514, 116,
+               ["One target per entry, which indirect jumps break",
+                "A jalr computed from a register can go to two places;",
+                "the entry holds whichever it went to last. Reaching the",
+                "same jalr from two call sites makes it overwrite itself",
+                "every visit. EX therefore compares the target as well as",
+                "the direction, and a return address stack would fix it."],
+               "#fdeeee", "#c4454a", size=12.5, sub_size=11, sub_fill=K.INK)
+    return K.save(s, os.path.join(FIG, "btb_anatomy.svg"))
+
+
+def btb_update():
+    W, H = 1140, 620
+    s = K.head(W, H, "BTB: read in IF, written from EX",
+               "The buffer is consulted two cycles before the branch it is predicting is resolved, "
+               "which is what makes the index bookkeeping subtle")
+
+    cols = [("cycle N", 70, "IF"), ("cycle N+1", 420, "ID"), ("cycle N+2", 770, "EX")]
+    for name, x, stage in cols:
+        s += [f'<rect x="{x}" y="112" width="300" height="330" rx="10" fill="#fafbfe" '
+              f'stroke="#dfe3ee" stroke-width="1"/>']
+        s += K.text(x + 150, 134, name, 13.5, K.INK, anchor="middle", weight="700")
+        s += K.text(x + 150, 151, f"the branch is in {stage}", 10.5, K.MUTED, anchor="middle")
+
+    # ---- IF ----
+    s += K.box(86, 168, 268, 46, ["pc = 0x0008"], mono=True, size=13)
+    s += K.box(86, 236, 268, 154,
+               ["four reads, one cycle, all combinational",
+                "", "hit    = btb_valid[2]", "target = btb[2]",
+                "", "idx    = pc[9:2] ^ gbhr", "dir    = PHT[idx][1]"],
+               K.ACC_F, K.ACC_S, size=11.5, sub_size=11)
+    s += K.arrow(220, 214, 220, 236)
+
+    # ---- carried state ----
+    s += K.box(436, 192, 268, 110,
+               ["carried in IF/ID, then ID/EX",
+                "pred_taken", "pred_target", "pred_index  <- idx"],
+               "#e9edf8", "#79819a", size=12, sub_size=11)
+    s += K.arrow(354, 290, 436, 258)
+    s += K.arrow(354, 340, 436, 276)
+    s += K.arrow(704, 247, 786, 230)
+
+    # ---- EX ----
+    s += K.box(786, 168, 268, 90,
+               ["resolve for real",
+                "taken  = cond", "target = pc + imm"],
+               size=12, sub_size=11)
+    s += K.box(786, 274, 268, 76,
+               ["compare against the guess",
+                "direction differs?  target differs?"],
+               "#fdeeee", "#c4454a", size=12, sub_size=10.5)
+    s += K.arrow(920, 258, 920, 274)
+    s += K.box(786, 366, 268, 58, ["write the predictor"], "#fff8e8", UPD, size=13)
+
+    s += K.arrow(920, 350, 920, 366, "#c4454a", "c")
+
+    # ---- the two index paths ----
+    s += K.text(70, 478, "The two write indices are not the same number",
+                13.5, K.INK, weight="700")
+    s += K.box(70, 500, 520, 94,
+               ["BTB write index: recomputed, id_ex_pc[9:2]",
+                "pc[9:2] of a given instruction never changes, so working it",
+                "out again in EX is safe and costs nothing to carry."],
+               "#f2f4f8", "#8b93a3", size=12.5, sub_size=11, sub_fill=K.INK)
+    s += K.box(614, 500, 456, 94,
+               ["PHT write index: the one carried down from IF",
+                "pc[9:2] ^ gbhr depends on gbhr, which has shifted twice by",
+                "now. Recomputing it would train an unrelated counter."],
+               "#fff8e8", UPD, size=12.5, sub_size=11, sub_fill=K.INK)
+    s += K.path("M 880,424 L 880,450 L 520,450 L 520,500", "#8b93a3", "a", 1.7)
+    s += K.path("M 960,424 L 960,466 L 842,466 L 842,500", UPD, "c", 1.7)
+    return K.save(s, os.path.join(FIG, "btb_update.svg"))
+
+
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
-    for fn in (pipeline_stages, datapath, predictor, perf):
+    for fn in (pipeline_stages, datapath, predictor, perf,
+               btb_anatomy, btb_update):
         print(" ", os.path.relpath(fn(), ROOT))

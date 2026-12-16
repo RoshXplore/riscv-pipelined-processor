@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="752" viewBox="0 0 1180 752" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1180" height="752" fill="#ffffff"/>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+<marker id="mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker>
+</defs>
+<text x="22" y="34" font-size="19" font-weight="700" fill="#20264a">Branch target buffer: structure and lookup</text>
+<text x="22" y="56" font-size="13" fill="#79819a">Three arrays indexed in lockstep by the same eight bits of the program counter</text>
+<text x="28" y="100" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">1.  Where the index comes from</text>
+<rect x="80" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="93.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<text x="93.0" y="111" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#79819a">31</text>
+<rect x="108" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="121.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="136" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="149.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="164" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="177.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="192" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="205.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="220" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="233.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="248" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="261.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="276" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="289.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="304" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="317.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="332" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="345.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="360" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="373.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="388" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="401.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="416" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="429.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="444" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="457.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="472" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="485.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="500" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="513.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="528" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="541.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="556" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="569.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="584" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="597.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="612" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="625.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="640" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="653.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="668" y="118" width="26" height="30" rx="2.5" fill="#f2f4f8" stroke="#c9cfdb" stroke-width="1.1"/>
+<text x="681.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<text x="681.0" y="111" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#79819a">10</text>
+<rect x="696" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="709.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<text x="709.0" y="111" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#79819a">9</text>
+<rect x="724" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="737.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="752" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="765.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="780" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="793.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="808" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="821.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="836" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="849.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<rect x="864" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="877.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">1</text>
+<rect x="892" y="118" width="26" height="30" rx="2.5" fill="#fff3cd" stroke="#d99a00" stroke-width="1.1"/>
+<text x="905.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<text x="905.0" y="111" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#79819a">2</text>
+<rect x="920" y="118" width="26" height="30" rx="2.5" fill="#e4e8f4" stroke="#79819a" stroke-width="1.1"/>
+<text x="933.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<text x="933.0" y="111" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#79819a">1</text>
+<rect x="948" y="118" width="26" height="30" rx="2.5" fill="#e4e8f4" stroke="#79819a" stroke-width="1.1"/>
+<text x="961.0" y="138" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#20264a">0</text>
+<text x="961.0" y="111" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="400" fill="#79819a">0</text>
+<path d="M 80,150 L 80,157 L 381.0,157 L 387.0,164 L 393.0,157 L 694,157 L 694,150" fill="none" stroke="#8b93a3" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="387.0" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#8b93a3">bits 31:10  never looked at</text>
+<text x="387.0" y="195" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#79819a">a 256-word ROM never sets them</text>
+<path d="M 696,150 L 696,157 L 801.0,157 L 807.0,164 L 813.0,157 L 918,157 L 918,150" fill="none" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="807.0" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#d99a00">bits 9:2  the index</text>
+<text x="807.0" y="195" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#79819a">256 entries, one per ROM word</text>
+<path d="M 920,150 L 920,157 L 941.0,157 L 947.0,164 L 953.0,157 L 974,157 L 974,150" fill="none" stroke="#79819a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="947.0" y="180" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#79819a">1:0</text>
+<text x="947.0" y="195" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#79819a">always 00</text>
+<text x="80" y="232" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#20264a">pc = 0x00000008   -&gt;   index = 8 &gt;&gt; 2 = 2</text>
+<text x="28" y="280" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">2.  What is stored</text>
+<rect x="80" y="298" width="72" height="27" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="116.0" y="316" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#20264a">index</text>
+<rect x="152" y="298" width="176" height="27" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="240.0" y="316" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#20264a">btb[i]   target</text>
+<rect x="328" y="298" width="112" height="27" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="384.0" y="316" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#20264a">btb_valid[i]</text>
+<rect x="440" y="298" width="124" height="27" fill="#eef1f6" stroke="#c9cfdb" stroke-width="1"/>
+<text x="502.0" y="316" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#20264a">btb_uncond[i]</text>
+<rect x="80" y="325" width="72" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="343" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="152" y="325" width="176" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="343" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a">--</text>
+<rect x="328" y="325" width="112" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="343" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="440" y="325" width="124" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="343" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="80" y="352" width="72" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">1</text>
+<rect x="152" y="352" width="176" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a">--</text>
+<rect x="328" y="352" width="112" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="440" y="352" width="124" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="370" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="80" y="379" width="72" height="27" fill="#fff3cd" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="397" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">2</text>
+<rect x="152" y="379" width="176" height="27" fill="#fff3cd" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="397" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0x00000004</text>
+<rect x="328" y="379" width="112" height="27" fill="#fff3cd" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="397" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">1</text>
+<rect x="440" y="379" width="124" height="27" fill="#fff3cd" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="397" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="80" y="406" width="72" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="424" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">3</text>
+<rect x="152" y="406" width="176" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="424" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a">--</text>
+<rect x="328" y="406" width="112" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="424" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="440" y="406" width="124" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="424" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="80" y="433" width="72" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="451" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">...</text>
+<rect x="152" y="433" width="176" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="451" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a"></text>
+<rect x="328" y="433" width="112" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="451" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a"></text>
+<rect x="440" y="433" width="124" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="451" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a"></text>
+<rect x="80" y="460" width="72" height="27" fill="#fdf7e8" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">37</text>
+<rect x="152" y="460" width="176" height="27" fill="#fdf7e8" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0x00000090</text>
+<rect x="328" y="460" width="112" height="27" fill="#fdf7e8" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">1</text>
+<rect x="440" y="460" width="124" height="27" fill="#fdf7e8" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="478" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">1</text>
+<rect x="80" y="487" width="72" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="505" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">...</text>
+<rect x="152" y="487" width="176" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="505" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a"></text>
+<rect x="328" y="487" width="112" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="505" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a"></text>
+<rect x="440" y="487" width="124" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="505" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a"></text>
+<rect x="80" y="514" width="72" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="116.0" y="532" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">255</text>
+<rect x="152" y="514" width="176" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="240.0" y="532" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#79819a">--</text>
+<rect x="328" y="514" width="112" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="384.0" y="532" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<rect x="440" y="514" width="124" height="27" fill="#ffffff" stroke="#dfe3ee" stroke-width="1"/>
+<text x="502.0" y="532" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#20264a">0</text>
+<text x="80" y="561" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#79819a">index 2 is the bnez at 0x0008.  index 37 is a jal: same arrays, uncond set.</text>
+<path d="M 808,205 L 808,258 L 330,258 L 330,292" fill="none" stroke="#d99a00" stroke-width="1.8" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="600" y="280" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">3.  The read, combinational, in IF</text>
+<rect x="612" y="300" width="196" height="42" rx="7" fill="#e8f0ff" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="710.0" y="324.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#20264a">hit = btb_valid[2]</text>
+<rect x="612" y="356" width="196" height="42" rx="7" fill="#e8f0ff" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="710.0" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#20264a">uncond = btb_uncond[2]</text>
+<rect x="612" y="412" width="196" height="42" rx="7" fill="#fff4d6" stroke="#d99a00" stroke-width="1.6"/>
+<text x="710.0" y="436.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#20264a">dir = PHT[pc^gbhr][1]</text>
+<rect x="612" y="468" width="196" height="42" rx="7" fill="#e8f0ff" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="710.0" y="492.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#20264a">target = btb[2]</text>
+<path d="M 560,392 L 586,392 L 586,321 L 612,321" fill="none" stroke="#d99a00" stroke-width="1.6" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 586,321 L 586,377 L 612,377" fill="none" stroke="#d99a00" stroke-width="1.6" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 586,377 L 586,489 L 612,489" fill="none" stroke="#d99a00" stroke-width="1.6" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="858" y="326" width="268" height="86" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="992.0" y="365.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#20264a">prediction_taken</text>
+<text x="992.0" y="381.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#79819a">hit AND (uncond OR dir)</text>
+<path d="M 808,321 L 858,352" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 808,377 L 858,369" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 808,433 L 858,390" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="858" y="452" width="268" height="70" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="992.0" y="483.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#20264a">predicted_pc</text>
+<text x="992.0" y="499.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#79819a">taken ? target : (unused)</text>
+<path d="M 808,489 L 858,489" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 992,412 L 992,452" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="586" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">4.  Two assumptions this buffer makes</text>
+<rect x="80" y="602" width="500" height="116" rx="7" fill="#f2f4f8" stroke="#8b93a3" stroke-width="1.6"/>
+<text x="330.0" y="626.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#20264a">No tag, and that is safe here</text>
+<text x="330.0" y="641.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">A real BTB stores the high pc bits and compares them.</text>
+<text x="330.0" y="656.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">This one does not. The ROM is 256 words and pc[9:2]</text>
+<text x="330.0" y="671.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">covers exactly 256 words, so the index is unique across</text>
+<text x="330.0" y="686.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">the program and a hit can only mean this pc. Past 1 KB</text>
+<text x="330.0" y="701.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">two addresses collide and a tag becomes mandatory.</text>
+<rect x="612" y="602" width="514" height="116" rx="7" fill="#fdeeee" stroke="#c4454a" stroke-width="1.6"/>
+<text x="869.0" y="626.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#20264a">One target per entry, which indirect jumps break</text>
+<text x="869.0" y="641.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">A jalr computed from a register can go to two places;</text>
+<text x="869.0" y="656.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">the entry holds whichever it went to last. Reaching the</text>
+<text x="869.0" y="671.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">same jalr from two call sites makes it overwrite itself</text>
+<text x="869.0" y="686.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">every visit. EX therefore compares the target as well as</text>
+<text x="869.0" y="701.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#20264a">the direction, and a return address stack would fix it.</text>
+</svg>
