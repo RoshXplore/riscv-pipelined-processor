@@ -58,3 +58,22 @@ catches an indirect jump whose BTB entry is stale.
 Prediction state that must survive the trip from IF to EX: the
 predicted direction, the predicted target, and the gshare index. All
 three ride the pipeline registers.
+
+## Figures
+
+Everything in the README is generated, and both generators are idempotent:
+
+```bash
+python3 tools/make_figures.py    # waveforms, from a live Icarus run
+python3 tools/make_diagrams.py   # the explanatory drawings
+```
+
+`tools/make_figures.py` assembles the programs in `tests/demo/`, runs each one
+with the testbench's `TRACE=1` per-cycle output, and renders the chosen window
+with `tools/wavedraw.py`. No value in those figures is typed by hand, so a
+figure that disagrees with the RTL cannot survive a regeneration.
+
+`tools/make_diagrams.py` draws the datapath, the predictor, the cycle grid and
+the performance chart with the primitives in `tools/svgkit.py`. Those are
+drawings rather than captures, so they are the ones to check by eye after a
+structural change.

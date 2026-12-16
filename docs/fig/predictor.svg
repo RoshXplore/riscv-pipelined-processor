@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1180" height="720" fill="#ffffff"/>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+<marker id="mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker>
+</defs>
+<text x="22" y="34" font-size="19" font-weight="700" fill="#20264a">Branch predictor</text>
+<text x="22" y="56" font-size="13" fill="#79819a">src/branch_predictor.v - a gshare direction predictor and a branch target buffer, both read in IF and both trained from EX</text>
+<text x="22" y="96" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">Predicting, in IF</text>
+<rect x="56" y="150" width="148" height="44" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="130.0" y="176.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#20264a">pc_fetch[9:2]</text>
+<rect x="56" y="262" width="148" height="44" rx="7" fill="#fff4d6" stroke="#d99a00" stroke-width="1.6"/>
+<text x="130.0" y="288.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#20264a">gbhr[7:0]</text>
+<circle cx="268" cy="228" r="18" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="268" y="234" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#20264a">XOR</text>
+<path d="M 204,172 L 330,172" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="232" cy="172" r="3.2" fill="#5b6478"/>
+<path d="M 232,172 L 232,220 L 250,220" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 204,284 L 232,284 L 232,236 L 250,236" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 286,228 L 330,228" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="330" y="120" width="230" height="104" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="445.0" y="154.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#20264a">BTB   256 entries</text>
+<text x="445.0" y="169.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">btb[i]        target</text>
+<text x="445.0" y="183.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">btb_valid[i]  seen before</text>
+<text x="445.0" y="198.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">btb_uncond[i] jal / jalr</text>
+<rect x="330" y="250" width="230" height="104" rx="7" fill="#fff4d6" stroke="#d99a00" stroke-width="1.6"/>
+<text x="445.0" y="284.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#20264a">PHT   256 counters</text>
+<text x="445.0" y="299.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">2-bit saturating</text>
+<text x="445.0" y="313.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">indexed by pc XOR gbhr</text>
+<text x="445.0" y="328.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">bit 1 is the prediction</text>
+<path d="M 560,148 L 1000,148" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="716.28" y="132.5" width="107.44" height="16.5" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="770" y="145" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#5b6478">predicted target</text>
+<path d="M 560,200 L 700,200" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 560,302 L 640,302 L 640,248 L 700,248" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="700" y="176" width="236" height="96" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="818.0" y="213.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#20264a">prediction_taken</text>
+<text x="818.0" y="228.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#79819a">valid AND</text>
+<text x="818.0" y="243.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#79819a">(uncond OR counter[1])</text>
+<path d="M 936,224 L 1000,224" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 268,246 L 268,372 L 970,372 L 970,300 L 1000,300" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="480.15500000000003" y="356.5" width="259.68999999999994" height="16.5" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="610" y="369" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#5b6478">the index itself rides the pipeline to EX</text>
+<rect x="1000" y="128" width="152" height="40" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="1076.0" y="152.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#20264a">predicted_pc</text>
+<rect x="1000" y="204" width="152" height="40" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="1076.0" y="227.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#20264a">prediction_taken</text>
+<rect x="1000" y="280" width="152" height="40" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="1076.0" y="303.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#20264a">prediction_index</text>
+<text x="22" y="424" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">Training, from EX</text>
+<rect x="300" y="436" width="560" height="44" rx="7" fill="#fff8e8" stroke="#9a6b00" stroke-width="1.6"/>
+<text x="580.0" y="462.25" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#20264a">update from EX:  taken  +  target  +  the saved index  +  is_cond</text>
+<path d="M 300,458 L 268,458 L 268,414 L 220,414 L 220,160 L 330,160" fill="none" stroke="#9a6b00" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 220,290 L 330,290" fill="none" stroke="#9a6b00" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="220" cy="290" r="3.2" fill="#9a6b00"/>
+<path d="M 220,330 L 180,330 L 180,306" fill="none" stroke="#9a6b00" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#mc)" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="220" cy="330" r="3.2" fill="#9a6b00"/>
+<text x="880" y="452" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">the saved index is what trains the counter -</text>
+<text x="880" y="468" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">recomputing it here would use a gbhr</text>
+<text x="880" y="484" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">that has already moved on.</text>
+<text x="22" y="524" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#20264a">What each counter does</text>
+<circle cx="170" cy="616" r="40" fill="#fdeeee" stroke="#c4454a" stroke-width="1.8"/>
+<text x="170" y="608" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#20264a">00</text>
+<text x="170" y="624" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">strong</text>
+<text x="170" y="636" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">not taken</text>
+<circle cx="410" cy="616" r="40" fill="#fdeeee" stroke="#c4454a" stroke-width="1.8"/>
+<text x="410" y="608" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#20264a">01</text>
+<text x="410" y="624" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">weak</text>
+<text x="410" y="636" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">not taken</text>
+<circle cx="650" cy="616" r="40" fill="#e3f3ea" stroke="#1a7f4b" stroke-width="1.8"/>
+<text x="650" y="608" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#20264a">10</text>
+<text x="650" y="624" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">weak</text>
+<text x="650" y="636" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">taken</text>
+<circle cx="890" cy="616" r="40" fill="#e3f3ea" stroke="#1a7f4b" stroke-width="1.8"/>
+<text x="890" y="608" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#20264a">11</text>
+<text x="890" y="624" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">strong</text>
+<text x="890" y="636" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#79819a">taken</text>
+<path d="M 210,602 Q 290.0,570 370,602" fill="none" stroke="#1a7f4b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 370,602 l -9,-6 l 1,9 z" fill="#1a7f4b"/>
+<path d="M 370,630 Q 290.0,662 210,630" fill="none" stroke="#c4454a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 210,630 l 9,6 l -1,-9 z" fill="#c4454a"/>
+<path d="M 450,602 Q 530.0,570 610,602" fill="none" stroke="#1a7f4b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 610,602 l -9,-6 l 1,9 z" fill="#1a7f4b"/>
+<path d="M 610,630 Q 530.0,662 450,630" fill="none" stroke="#c4454a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 450,630 l 9,6 l -1,-9 z" fill="#c4454a"/>
+<path d="M 690,602 Q 770.0,570 850,602" fill="none" stroke="#1a7f4b" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 850,602 l -9,-6 l 1,9 z" fill="#1a7f4b"/>
+<path d="M 850,630 Q 770.0,662 690,630" fill="none" stroke="#c4454a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 690,630 l 9,6 l -1,-9 z" fill="#c4454a"/>
+<text x="410" y="562" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1a7f4b">branch was taken  -&gt;  count up</text>
+<text x="650" y="686" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c4454a">branch was not taken  -&gt;  count down</text>
+<path d="M 142,588 C 112,540 212,540 192,585" fill="none" stroke="#c4454a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 192,585 l -2,-10 l 9,5 z" fill="#c4454a"/>
+<text x="170" y="546" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#c4454a">stays</text>
+<path d="M 862,585 C 842,540 942,540 912,588" fill="none" stroke="#1a7f4b" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 912,588 l 7,-8 l 1,10 z" fill="#1a7f4b"/>
+<text x="890" y="546" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#1a7f4b">stays</text>
+<text x="960" y="602" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">Two bits, not one, so a single</text>
+<text x="960" y="618" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">surprise does not flip a branch</text>
+<text x="960" y="634" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">that is usually right. A loop</text>
+<text x="960" y="650" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">edge costs one miss, not two.</text>
+</svg>

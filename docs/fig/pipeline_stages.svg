@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1040" height="470" fill="#ffffff"/>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5b6478"/></marker>
+<marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#c2410c"/></marker>
+<marker id="mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e"/></marker>
+<marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker>
+<marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#b91c1c"/></marker>
+</defs>
+<text x="22" y="34" font-size="19" font-weight="700" fill="#20264a">How the core is organised</text>
+<text x="22" y="56" font-size="13" fill="#79819a">Five stages, four pipeline register banks, and the three loops that keep them honest</text>
+<rect x="60" y="176" width="140" height="104" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="130.0" y="211.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#20264a">IF</text>
+<text x="130.0" y="226.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">program counter</text>
+<text x="130.0" y="240.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">instruction ROM</text>
+<text x="130.0" y="255.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">predictor lookup</text>
+<rect x="254" y="176" width="140" height="104" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="324.0" y="211.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#20264a">ID</text>
+<text x="324.0" y="226.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">decode</text>
+<text x="324.0" y="240.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">register read</text>
+<text x="324.0" y="255.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">immediate</text>
+<rect x="448" y="176" width="140" height="104" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="518.0" y="211.75" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#20264a">EX</text>
+<text x="518.0" y="226.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">forwarding muxes</text>
+<text x="518.0" y="240.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">ALU</text>
+<text x="518.0" y="255.25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">branch resolve</text>
+<rect x="642" y="176" width="140" height="104" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="712.0" y="219.0" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#20264a">MEM</text>
+<text x="712.0" y="233.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">data memory</text>
+<text x="712.0" y="248.0" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">sub-word extract</text>
+<rect x="836" y="176" width="140" height="104" rx="7" fill="#eef1fb" stroke="#4a5bbf" stroke-width="1.6"/>
+<text x="906.0" y="226.25" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#20264a">WB</text>
+<text x="906.0" y="240.75" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#79819a">register write</text>
+<rect x="214" y="166" width="26" height="124" rx="4" fill="#e4e8f4" stroke="#79819a" stroke-width="1.6"/>
+<text x="227.0" y="228.0" text-anchor="middle" transform="rotate(-90 227.0 228.0)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#20264a">IF/ID</text>
+<rect x="408" y="166" width="26" height="124" rx="4" fill="#e4e8f4" stroke="#79819a" stroke-width="1.6"/>
+<text x="421.0" y="228.0" text-anchor="middle" transform="rotate(-90 421.0 228.0)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#20264a">ID/EX</text>
+<rect x="602" y="166" width="26" height="124" rx="4" fill="#e4e8f4" stroke="#79819a" stroke-width="1.6"/>
+<text x="615.0" y="228.0" text-anchor="middle" transform="rotate(-90 615.0 228.0)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#20264a">EX/MEM</text>
+<rect x="796" y="166" width="26" height="124" rx="4" fill="#e4e8f4" stroke="#79819a" stroke-width="1.6"/>
+<text x="809.0" y="228.0" text-anchor="middle" transform="rotate(-90 809.0 228.0)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#20264a">MEM/WB</text>
+<path d="M 200,228.0 L 211,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 240,228.0 L 251,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 394,228.0 L 405,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 434,228.0 L 445,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 588,228.0 L 599,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 628,228.0 L 639,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 782,228.0 L 793,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 822,228.0 L 833,228.0" fill="none" stroke="#5b6478" stroke-width="1.7" marker-end="url(#ma)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 518.0,164 L 518.0,112 L 130.0,112 L 130.0,172" fill="none" stroke="#b91c1c" stroke-width="2.0" marker-end="url(#mr)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="188.065" y="95.5" width="271.87" height="16.5" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="324.0" y="108" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#b91c1c">redirect: wrong path, reload pc and flush 2</text>
+<path d="M 518.0,292 L 518.0,326 L 130.0,326 L 130.0,284" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#ms)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="168.93" y="329.5" width="290.14" height="16.5" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="314.0" y="342" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#7c3aed">stall: load in EX, dependent instruction in ID</text>
+<path d="M 615.0,292 L 615.0,380 L 536.0,380 L 536.0,284" fill="none" stroke="#0f766e" stroke-width="2.0" marker-end="url(#mf)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 809.0,292 L 809.0,412 L 500.0,412 L 500.0,284" fill="none" stroke="#0f766e" stroke-width="2.0" marker-end="url(#mf)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="602.1" y="362.5" width="131.8" height="16.5" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="668.0" y="375" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f766e">forward EX/MEM -&gt; EX</text>
+<rect x="602.1" y="417.5" width="131.8" height="16.5" rx="3" fill="#ffffff" opacity="0.92"/>
+<text x="668.0" y="430" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f766e">forward MEM/WB -&gt; EX</text>
+<text x="60" y="444" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">A fifth path is invisible here: the register file returns the value being written when a read and a write hit the same register in one cycle,</text>
+<text x="60" y="460" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#79819a">which is what covers a dependency three instructions apart.</text>
+</svg>
